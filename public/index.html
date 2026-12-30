@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskLister | To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL TASK MANAGER</p>
+        <h1>Tasklister<span>.</span></h1>
+        <p class="subtitle">Make today count. One task at a time.</p>
+      </div>
+      <div class="header-actions">
+        <div class="date" id="today"></div>
+        <div class="profile-wrap">
+          <button id="profileButton" class="profile-button" type="button">Profile</button>
+          <div id="profileMenu" class="profile-menu" hidden>
+            <p id="profileName" class="profile-name">Welcome</p>
+            <button id="openAuth" type="button">Sign In / Sign Up</button>
+            <button id="logoutButton" type="button" hidden>Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <div class="summary-card">
+        <span class="summary-label">TOTAL TASKS</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">COMPLETED</span>
+        <strong id="completedCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">PENDING</span>
+        <strong id="pendingCount">0</strong>
+      </div>
+    </section>
+
+    <section class="task-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STAY ORGANIZED</p>
+          <h2>My tasks</h2>
+        </div>
+        <span class="task-count" id="listCount">0 tasks</span>
+      </div>
+
+      <form id="taskForm" class="add-form">
+        <input id="taskInput" type="text" maxlength="120"
+          placeholder="What do you need to do?" autocomplete="off" required>
+        <select id="priorityInput" aria-label="Task priority">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+        </select>
+        <button type="submit">+ Add task</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all" type="button">All</button>
+        <button class="filter" data-filter="pending" type="button">Pending</button>
+        <button class="filter" data-filter="completed" type="button">Completed</button>
+      </div>
+
+      <p id="statusMessage" class="status" role="status"></p>
+      <ul id="taskList" class="task-list"></ul>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✓</div>
+        <h3>No tasks here yet</h3>
+        <p>Add a task above and get started.</p>
+      </div>
+    </section>
+
+    <footer>TaskLister · Built with HTML, CSS, JavaScript, Node.js & MongoDB</footer>
+  </main>
+
+  <div id="authOverlay" class="auth-overlay" hidden>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button id="closeAuth" class="close-auth" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">YOUR PERSONAL TASK MANAGER</p>
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authSubtitle" class="auth-subtitle">Sign in to manage your tasks.</p>
+      <form id="authForm" class="auth-form">
+        <input id="authName" type="text" placeholder="Your name" maxlength="60" autocomplete="name" hidden>
+        <input id="authEmail" type="email" placeholder="Email address" autocomplete="email" required>
+        <input id="authPassword" type="password" placeholder="Password (at least 6 characters)" minlength="6" autocomplete="current-password" required>
+        <button id="authSubmit" type="submit">Sign In</button>
+      </form>
+      <p id="authMessage" class="auth-message" role="status"></p>
+      <button id="authToggle" class="auth-toggle" type="button">New here? Create an account</button>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
